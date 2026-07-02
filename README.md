@@ -1,6 +1,12 @@
 # Better Text Machine
 
+[![CI](https://github.com/Diya-sudheer/better-text-machine/actions/workflows/ci.yml/badge.svg)](https://github.com/Diya-sudheer/better-text-machine/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A responsible document revision tool for source-aware, personal, and transparent writing.
+
+**▶ [Use it live](https://diya-sudheer.github.io/better-text-machine/)** — everything runs in
+your browser; drafts never leave your machine. At the playful entry gate, type **guest**.
 
 Better Text Machine is a dependency-free writing assistant for revising rough or AI-assisted drafts into clearer, more personal, better sourced writing.
 
@@ -41,7 +47,8 @@ PDF extraction works best for PDFs with selectable text. Scanned image PDFs use 
 
 This tool is intentionally not designed to bypass AI detectors. It is meant to support authentic, transparent revision and responsible final authorship.
 
-The Peekaboo gate is a playful local entry screen, not real authentication. Change `allowedGateNames` in `app.js` if you want to use a different name.
+The Peekaboo gate is a playful local entry screen, not real authentication — **guest** always
+works on the hosted demo. Change `allowedGateNames` in `app.js` if you want different names.
 
 ## Security notes
 

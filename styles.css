@@ -789,3 +789,9 @@ input:focus-visible {
     transition-duration: 1ms !important;
   }
 }
+
+.gate-hint {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}

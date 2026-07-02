@@ -1,4 +1,4 @@
-const allowedGateNames = ["diyas", "diya"];
+const allowedGateNames = ["diyas", "diya", "guest"];
 const gateWrongNameMessages = [
   "THIEF! This tiny machine knows its person.",
   "Ohoooo, trying to invade? The panel is clutching its pearls.",
