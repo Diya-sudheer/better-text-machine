@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: JavaScript syntax check
+        run: node --check app.js
+
+      - name: Smoke test in a real browser
+        run: |
+          npm init -y >/dev/null
+          npm install --no-fund --no-audit playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          python3 -m http.server 8130 --bind 127.0.0.1 &
+          sleep 1
+          cat > smoke.mjs <<'EOF'
+          import { chromium } from "playwright";
+          const browser = await chromium.launch();
+          const page = await browser.newPage();
+          const errors = [];
+          page.on("pageerror", (e) => errors.push(String(e)));
+          await page.goto("http://127.0.0.1:8130/", { waitUntil: "domcontentloaded" });
+          await page.fill("#gateName", "guest");
+          await page.click("#gateForm button[type=submit]");
+          await page.waitForSelector("#peekabooGate.hidden", { timeout: 5000 });
+          await page.click("#sampleButton");
+          const words = await page.textContent("#wordCount");
+          if (!/[1-9]/.test(words)) throw new Error("sample draft did not load: " + words);
+          if (errors.length) throw new Error("page errors: " + errors.join("; "));
+          console.log("smoke OK —", words);
+          await browser.close();
+          EOF
+          node smoke.mjs
